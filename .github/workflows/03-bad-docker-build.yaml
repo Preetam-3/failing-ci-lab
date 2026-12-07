@@ -1,0 +1,13 @@
+name: 03 - Bad Docker Build
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  docker-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-actions@v3
+      - run: docker build -t failing-lab-image .
